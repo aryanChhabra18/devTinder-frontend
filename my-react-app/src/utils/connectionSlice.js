@@ -1,0 +1,30 @@
+// import {createSlice} from "@reduxjs/toolkit"
+
+// const connectionSlice = createSlice({
+//     name:"connection",
+//     initialState:null,
+//     reducers:{
+//         addConnections:(state,action)=> action.payload,
+//         removeConnections:() => null
+//     }
+// })
+
+// export const {addConnections , removeConnections} = connectionSlice.actions
+// export default connectionSlice.reducer
+
+// connectionSlice.js
+import { createSlice } from "@reduxjs/toolkit";
+
+const initialState = []; 
+
+const connectionSlice = createSlice({
+  name: "connections",
+  initialState,
+  reducers: {
+    addConnections: (state, action) => action.payload ?? [],
+    removeConnections: () => [],
+  },
+});
+
+export const { addConnections, removeConnections } = connectionSlice.actions;
+export default connectionSlice.reducer;
